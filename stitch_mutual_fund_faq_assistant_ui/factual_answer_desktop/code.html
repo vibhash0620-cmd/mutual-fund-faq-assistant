@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mutual Fund FAQ Assistant — Factual Answer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'kind-factual': '#0F4C5C',
+        'kind-process': '#4E6168',
+        'kind-refusal': '#7F562A',
+        'kind-performance': '#306576',
+        'kind-clarify': '#643E14',
+        'kind-pii': '#BA1A1A',
+        'light-primary': '#003441',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F4C5C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4E6168',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CFE3EB',
+        'light-on-secondary-container': '#151D20',
+        'light-tertiary': '#482700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEE0',
+        'light-on-tertiary-container': '#492901',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FA',
+        'light-on-background': '#191C1D',
+        'light-surface': '#F9F9FA',
+        'light-surface-dim': '#D9DADB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F5',
+        'light-surface-container': '#EDEEEF',
+        'light-surface-container-high': '#E7E8E9',
+        'light-surface-container-highest': '#E1E2E4',
+        'light-on-surface': '#191C1D',
+        'light-surface-variant': '#DCE4E7',
+        'light-on-surface-variant': '#40484B',
+        'light-outline': '#70787C',
+        'light-outline-variant': '#C0C8CB',
+        'light-inverse-surface': '#2E3132',
+        'light-inverse-on-surface': '#F0F1F2',
+        'light-inverse-primary': '#9ACEE1',
+        'dark-primary': '#9ACEE1',
+        'dark-on-primary': '#003542',
+        'dark-primary-container': '#0F4C5C',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B6CAD2',
+        'dark-on-secondary': '#21333A',
+        'dark-secondary-container': '#394C53',
+        'dark-on-secondary-container': '#E0F4FD',
+        'dark-tertiary': '#F3BC87',
+        'dark-on-tertiary': '#492901',
+        'dark-tertiary-container': '#623D13',
+        'dark-on-tertiary-container': '#FFEEE0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111415',
+        'dark-on-background': '#E1E2E4',
+        'dark-surface': '#111415',
+        'dark-surface-dim': '#111415',
+        'dark-surface-bright': '#37393B',
+        'dark-surface-container-lowest': '#0C0F10',
+        'dark-surface-container-low': '#191C1D',
+        'dark-surface-container': '#1D2021',
+        'dark-surface-container-high': '#282A2B',
+        'dark-surface-container-highest': '#333536',
+        'dark-on-surface': '#E1E2E4',
+        'dark-surface-variant': '#40484B',
+        'dark-on-surface-variant': '#C0C8CB',
+        'dark-outline': '#8A9295',
+        'dark-outline-variant': '#40484B',
+        'dark-inverse-surface': '#E1E2E4',
+        'dark-inverse-on-surface': '#2E3132',
+        'dark-inverse-primary': '#306576',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=Crimson+Pro:wght@500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-gradient-to-b from-light-surface via-light-surface-container-low to-light-surface-container" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header & Always-Visible Disclaimer -->
+    <header class="w-full border-b border-light-outline-variant bg-light-surface-container-lowest/90">
+      <div class="max-w-[760px] mx-auto px-gutter-lg py-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex flex-wrap items-baseline justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface text-balance">Mutual Fund FAQ Assistant</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Facts-only HDFC scheme FAQ for expense ratio, exit load, SIP, riskometer, benchmark, and statement how-tos.
+            </p>
+          </div>
+          <div role="note" aria-label="Primary disclaimer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container border border-light-outline-variant shrink-0">
+            <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-secondary-container">Facts-only. No investment advice.</span>
+          </div>
+        </div>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">
+          HDFC Mutual Fund corpus · Groww as ingest context
+        </p>
+      </div>
+    </header>
+
+    <!-- Main Centered Conversation Column -->
+    <main class="flex-1 w-full max-w-[760px] mx-auto px-gutter-lg py-gutter-xl flex flex-col justify-between gap-gutter-xl">
+
+      <!-- Transcript -->
+      <section aria-label="Conversation transcript" class="flex flex-col gap-gutter-lg">
+
+        <!-- User Question Bubble -->
+        <div class="flex justify-end">
+          <!-- COMPONENT: card-filled -->
+          <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="max-w-[82%] bg-light-primary text-light-on-primary rounded-md px-gutter-md py-gutter-sm">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary text-pretty">
+              What is the expense ratio of HDFC Large Cap Fund Direct Growth?
+            </p>
+          </article>
+        </div>
+
+        <!-- Assistant Factual Reply Bubble (thin kind-factual accent bar) -->
+        <div class="flex justify-start">
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative overflow-hidden max-w-[90%] bg-light-surface-container-lowest border border-light-outline-variant rounded-md pl-gutter-lg pr-gutter-lg py-gutter-md">
+            <div class="absolute inset-y-0 left-0 w-1 bg-kind-factual" aria-hidden="true"></div>
+            <div class="flex flex-col gap-gutter-sm">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                The expense ratio of HDFC Large Cap Fund – Direct Growth is 0.98%. This Total Expense Ratio (TER) applies to the Direct Plan Growth option as reported in the official scheme disclosures.
+              </p>
+              <a href="https://www.hdfcfund.com/product-solutions/overview/hdfc-large-cap-fund/direct" target="_blank" rel="noopener noreferrer" data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary underline underline-offset-4 hover:text-light-primary-container break-all">
+                HDFC Mutual Fund — HDFC Large Cap Fund (Direct): https://www.hdfcfund.com/product-solutions/overview/hdfc-large-cap-fund/direct
+              </a>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums pt-gutter-xs border-t border-light-surface-container">
+                Last updated from sources: 2026-10-31
+              </p>
+            </div>
+          </article>
+        </div>
+
+      </section>
+
+      <!-- Idle Composer -->
+      <footer class="w-full pt-gutter-md border-t border-light-outline-variant/60">
+        <form class="flex flex-col gap-gutter-xs w-full" novalidate>
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+            <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Ask a factual question</span>
+            <div class="flex items-center gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-sm pl-gutter-md focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary transition-colors duration-state-change">
+              <input type="text" maxlength="500" placeholder="Ask a factual question" aria-describedby="char-count" class="w-full border-0 bg-transparent p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+              <span id="char-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums shrink-0 px-gutter-xs">0 / 500</span>
+              <!-- COMPONENT: button-with-icon -->
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md min-h-[40px] rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shrink-0 transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_upward</span>
+                <span data-design-text-token="label-lg">Ask</span>
+              </button>
+            </div>
+          </label>
+        </form>
+      </footer>
+
+    </main>
+  </div>
+
+
+</body></html>

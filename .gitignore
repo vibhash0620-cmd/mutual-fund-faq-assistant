@@ -1,0 +1,10 @@
+.env
+.venv
+data/raw/
+data/chroma/
+data/acceptance_phase6.json
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+Thumbs.db

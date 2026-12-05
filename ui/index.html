@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mutual Fund FAQ Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Crimson+Pro:wght@500;600;700&family=Source+Code+Pro:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="site-header">
+        <div class="header-inner">
+          <div class="header-top">
+            <div class="brand-block">
+              <h1 class="brand">Mutual Fund FAQ Assistant</h1>
+              <p class="tagline">
+                Facts-only HDFC scheme FAQ for expense ratio, exit load, SIP,
+                riskometer, benchmark, and statement how-tos.
+              </p>
+            </div>
+            <div
+              id="disclaimer"
+              class="disclaimer-pill"
+              role="note"
+              aria-label="Primary disclaimer"
+            >
+              <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+              <span class="disclaimer-text">Facts-only. No investment advice.</span>
+            </div>
+          </div>
+          <p class="corpus-label">HDFC Mutual Fund corpus · Groww as ingest context</p>
+        </div>
+      </header>
+
+      <main class="main">
+        <section
+          id="welcome-strip"
+          class="welcome-strip"
+          aria-label="Welcome and example questions"
+        >
+          <div class="welcome-copy">
+            <h2 id="welcome" class="welcome-title">
+              Ask an objective question about five HDFC Direct Growth schemes
+            </h2>
+            <p class="welcome-body">
+              Every reply is drawn from a curated scheme corpus with one official
+              source link and a source update date. Refreshing this page clears
+              the conversation.
+            </p>
+          </div>
+          <div class="examples-wrap">
+            <span class="examples-label">Try an example question</span>
+            <div id="examples" class="examples" role="group" aria-label="Example questions"></div>
+          </div>
+        </section>
+
+        <section
+          id="transcript"
+          class="transcript is-empty"
+          aria-live="polite"
+          aria-relevant="additions"
+          aria-label="Conversation transcript"
+        ></section>
+      </main>
+
+      <footer class="composer-dock">
+        <form id="composer" class="composer" autocomplete="off" novalidate>
+          <label class="sr-only" for="message">Ask a factual question</label>
+          <div id="composer-shell" class="composer-shell">
+            <input
+              id="message"
+              name="message"
+              type="text"
+              maxlength="500"
+              placeholder="Ask a factual question"
+              aria-describedby="char-count"
+              required
+            />
+            <span id="char-count" class="char-count">0 / 500</span>
+            <button id="send" type="submit" class="send-btn">
+              <span class="material-symbols-outlined send-icon" aria-hidden="true">arrow_upward</span>
+              <span id="send-label" class="send-label">Ask</span>
+            </button>
+          </div>
+          <p id="error" class="composer-error" hidden role="alert"></p>
+        </form>
+      </footer>
+    </div>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

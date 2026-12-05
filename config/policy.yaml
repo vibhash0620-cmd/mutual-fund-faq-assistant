@@ -1,0 +1,57 @@
+# Policy catalog for the facts-only FAQ assistant.
+# Refusal and process replies cite these URLs. They are not embedded.
+
+disclaimer: "Facts-only. No investment advice."
+
+# Date of this catalog. Refusal and other policy footers use it until a
+# page as-of date is parsed.
+catalog_date: "2026-12-04"
+
+example_questions:
+  - What is the expense ratio of HDFC Large Cap Fund Direct Growth?
+  - What is the exit load of HDFC Mid Cap Fund Direct Growth?
+  - What is the minimum SIP amount for HDFC Small Cap Fund Direct Growth?
+
+# Shown on advisory and comparison refusals. AMFI investor education hub.
+educational_url: https://www.amfiindia.com/investor
+
+# Not scheme-specific. scheme_id stays null.
+process_pages:
+  - scheme_id: null
+    topic: account_statement
+    title: Download account statement
+    url: https://www.hdfcfund.com/services/consolidated-account-statement
+  - scheme_id: null
+    topic: capital_gains
+    title: Request a capital gains statement
+    url: https://www.hdfcfund.com/services/additional-info/request-statement
+
+# Case-insensitive substrings rejected by the response validator.
+banned_phrases:
+  - recommend
+  - should invest
+  - better than
+  - i suggest
+  - guaranteed
+  - worth investing
+  - best fund
+  - which is better
+
+thresholds:
+  fact_confidence: 0.8
+  chunk_similarity: 0.55
+  max_message_length: 500
+
+# groww.in is limited to the five corpus paths. Other hosts match by suffix,
+# so www.hdfcfund.com, files.hdfcfund.com, and investor.sebi.gov.in are covered.
+citation_allowlist:
+  groww_urls:
+    - https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth
+    - https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth
+    - https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth
+    - https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth
+    - https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth
+  domains:
+    - hdfcfund.com
+    - amfiindia.com
+    - sebi.gov.in
