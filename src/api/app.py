@@ -22,7 +22,8 @@ DEFAULT_CORS_ORIGINS = (
     "http://127.0.0.1:8000,"
     "http://localhost:8000,"
     "http://127.0.0.1:5500,"
-    "http://localhost:5500"
+    "http://localhost:5500,"
+    "https://mutual-fund-faq-assistant-ui.vercel.app"
 )
 
 try:
@@ -107,6 +108,10 @@ if _env_flag("SERVE_UI", default=True):
     @app.get("/config.js")
     def config_js() -> FileResponse:
         return FileResponse(UI_DIR / "config.js")
+
+    @app.get("/meta.json")
+    def meta_json() -> FileResponse:
+        return FileResponse(UI_DIR / "meta.json")
 
     # Keep /static/* for older bookmarks and local relative paths.
     app.mount("/static", StaticFiles(directory=str(UI_DIR)), name="static")

@@ -250,24 +250,49 @@
     });
   }
 
+  function applyMeta(meta) {
+    if (meta.disclaimer) {
+      const textEl = disclaimerEl.querySelector(".disclaimer-text");
+      if (textEl) {
+        textEl.textContent = meta.disclaimer;
+      }
+    }
+    schemes = Array.isArray(meta.schemes) ? meta.schemes : [];
+    renderExamples(meta.example_questions || []);
+  }
+
+  async function fetchMeta(url) {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`meta failed (${response.status})`);
+    }
+    return response.json();
+  }
+
   async function loadMeta() {
-    try {
-      const response = await fetch(`${API_BASE}/meta`);
-      if (!response.ok) {
-        throw new Error("meta failed");
+    // Prefer the API; on Vercel fall back to static meta.json if Render is
+    // cold, missing /meta, or still running an older incompatible service.
+    const candidates = [];
+    if (API_BASE) {
+      candidates.push(`${API_BASE}/meta`);
+    }
+    candidates.push("/meta");
+    candidates.push("/meta.json");
+
+    let lastError = null;
+    for (const url of candidates) {
+      try {
+        applyMeta(await fetchMeta(url));
+        setError("");
+        return;
+      } catch (err) {
+        lastError = err;
       }
-      const meta = await response.json();
-      if (meta.disclaimer) {
-        const textEl = disclaimerEl.querySelector(".disclaimer-text");
-        if (textEl) {
-          textEl.textContent = meta.disclaimer;
-        }
-      }
-      schemes = Array.isArray(meta.schemes) ? meta.schemes : [];
-      renderExamples(meta.example_questions || []);
-    } catch (_err) {
-      setError("Could not load page details. Refresh and try again.");
-      renderExamples([]);
+    }
+    setError("Could not load page details. Refresh and try again.");
+    renderExamples([]);
+    if (lastError) {
+      console.warn("meta bootstrap failed", lastError);
     }
   }
 

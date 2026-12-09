@@ -42,12 +42,18 @@ def test_static_assets_available() -> None:
     assert "apiBase" in config_js.text
     assert "APP_CONFIG" in config_js.text
 
+    meta_json = client.get("/meta.json")
+    assert meta_json.status_code == 200
+    assert "example_questions" in meta_json.text
+    assert "Facts-only. No investment advice." in meta_json.text
+
     js = client.get("/app.js")
     assert js.status_code == 200
     text = js.text
     assert "localStorage" not in text
     assert "API_BASE" in text
     assert "/meta" in text
+    assert "/meta.json" in text
     assert "/chat" in text
     assert "citation_url" in text
     assert "footer" in text
