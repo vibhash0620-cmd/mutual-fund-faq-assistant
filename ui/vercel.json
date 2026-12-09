@@ -11,7 +11,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://mutual-fund-faq-api.onrender.com/:path*"
+      "destination": "https://mutual-fund-faq-assistant.onrender.com/:path*"
     }
   ]
 }
