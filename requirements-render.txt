@@ -1,0 +1,5 @@
+# Render Free: install CPU-only torch first to avoid a huge CUDA wheel / OOM.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+
+-r requirements.txt

@@ -1,4 +1,5 @@
 (() => {
+  const API_BASE = (window.APP_CONFIG && window.APP_CONFIG.apiBase) || "";
   const MAX_LEN = 500;
   const KIND_CLASS = {
     factual: "kind-factual",
@@ -200,7 +201,7 @@
     showStatus();
 
     try {
-      const response = await fetch("/chat", {
+      const response = await fetch(`${API_BASE}/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message }),
@@ -251,7 +252,7 @@
 
   async function loadMeta() {
     try {
-      const response = await fetch("/meta");
+      const response = await fetch(`${API_BASE}/meta`);
       if (!response.ok) {
         throw new Error("meta failed");
       }

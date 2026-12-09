@@ -1,4 +1,4 @@
-"""Phase 5 UI is static HTML/JS served by FastAPI."""
+"""Phase 5 UI is static HTML/JS served by FastAPI when SERVE_UI is on."""
 
 from fastapi.testclient import TestClient
 
@@ -24,20 +24,29 @@ def test_index_serves_chat_shell() -> None:
     assert "localStorage" not in body
     assert 'name="pan"' not in body.lower()
     assert 'type="file"' not in body.lower()
+    assert 'href="/styles.css"' in body
+    assert 'src="/config.js"' in body
+    assert 'src="/app.js"' in body
 
 
 def test_static_assets_available() -> None:
-    css = client.get("/static/styles.css")
+    css = client.get("/styles.css")
     assert css.status_code == 200
     assert b"--accent" in css.content
     assert b"--kind-factual" in css.content
     assert b"--light-primary" in css.content
     assert b"Crimson Pro" in css.content
 
-    js = client.get("/static/app.js")
+    config_js = client.get("/config.js")
+    assert config_js.status_code == 200
+    assert "apiBase" in config_js.text
+    assert "APP_CONFIG" in config_js.text
+
+    js = client.get("/app.js")
     assert js.status_code == 200
     text = js.text
     assert "localStorage" not in text
+    assert "API_BASE" in text
     assert "/meta" in text
     assert "/chat" in text
     assert "citation_url" in text
@@ -45,6 +54,12 @@ def test_static_assets_available() -> None:
     assert "kind-factual" in text
     assert "Checking curated scheme sources" in text
     assert "Unable to reach the FAQ service" in text
+
+    # Local FastAPI also keeps the /static mount for compatibility.
+    legacy_css = client.get("/static/styles.css")
+    assert legacy_css.status_code == 200
+    legacy_js = client.get("/static/app.js")
+    assert legacy_js.status_code == 200
 
 
 def test_meta_still_feeds_ui() -> None:

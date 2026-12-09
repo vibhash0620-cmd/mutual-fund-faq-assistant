@@ -1,10 +1,12 @@
-"""FastAPI application: health, meta, chat, and the Phase 5 UI."""
+"""FastAPI application: health, meta, chat, and optional local UI."""
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -16,6 +18,13 @@ from src.models import ChatRequest, ChatResponse
 ROOT = Path(__file__).resolve().parents[2]
 UI_DIR = ROOT / "ui"
 
+DEFAULT_CORS_ORIGINS = (
+    "http://127.0.0.1:8000,"
+    "http://localhost:8000,"
+    "http://127.0.0.1:5500,"
+    "http://localhost:5500"
+)
+
 try:
     from dotenv import load_dotenv
 
@@ -23,7 +32,27 @@ try:
 except ImportError:  # pragma: no cover
     pass
 
+
+def _env_flag(name: str, default: bool = False) -> bool:
+    raw = os.getenv(name)
+    if raw is None:
+        return default
+    return raw.strip().lower() in {"1", "true", "yes", "on"}
+
+
+def _cors_origins() -> list[str]:
+    raw = os.getenv("CORS_ORIGINS", DEFAULT_CORS_ORIGINS)
+    return [origin.strip() for origin in raw.split(",") if origin.strip()]
+
+
 app = FastAPI(title="Mutual Fund FAQ Assistant")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=_cors_origins(),
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type"],
+)
 
 
 @app.get("/health")
@@ -58,11 +87,26 @@ def chat(request: ChatRequest) -> ChatResponse:
     return handle_chat(request.message)
 
 
-@app.get("/")
-def index() -> FileResponse:
-    """Single-page chat UI."""
+# Local uvicorn serves the SPA; Render sets SERVE_UI=0 for an API-only process.
+if _env_flag("SERVE_UI", default=True):
 
-    return FileResponse(UI_DIR / "index.html")
+    @app.get("/")
+    def index() -> FileResponse:
+        """Single-page chat UI."""
 
+        return FileResponse(UI_DIR / "index.html")
 
-app.mount("/static", StaticFiles(directory=str(UI_DIR)), name="static")
+    @app.get("/styles.css")
+    def styles_css() -> FileResponse:
+        return FileResponse(UI_DIR / "styles.css")
+
+    @app.get("/app.js")
+    def app_js() -> FileResponse:
+        return FileResponse(UI_DIR / "app.js")
+
+    @app.get("/config.js")
+    def config_js() -> FileResponse:
+        return FileResponse(UI_DIR / "config.js")
+
+    # Keep /static/* for older bookmarks and local relative paths.
+    app.mount("/static", StaticFiles(directory=str(UI_DIR)), name="static")

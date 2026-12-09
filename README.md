@@ -49,7 +49,9 @@ This downloads Groww and configured AMC / process pages, extracts structured fac
 uvicorn src.api.app:app --reload
 ```
 
-Open http://127.0.0.1:8000/ for the chat UI. API surface:
+Open http://127.0.0.1:8000/ for the chat UI. For a production split deploy (Vercel UI + Render API), see [docs/deployment-plan.md](./docs/deployment-plan.md). Locally keep `ui/config.js` `apiBase` empty and `SERVE_UI=1` so relative `/meta` and `/chat` still hit this process.
+
+API surface:
 
 | Method | Path | Purpose |
 |--------|------|---------|

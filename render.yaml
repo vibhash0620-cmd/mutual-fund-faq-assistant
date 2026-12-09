@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: mutual-fund-faq-api
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: pip install -r requirements-render.txt
+    startCommand: python scripts/ensure_index.py && uvicorn src.api.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHONPATH
+        value: .
+      - key: SERVE_UI
+        value: "0"
+      - key: REBUILD_INDEX_ON_START
+        value: "1"
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: LLM_MODEL
+        value: openai/gpt-oss-120b
+      - key: LLM_TIE_BREAK
+        value: "0"
+      - key: CORS_ORIGINS
+        sync: false
