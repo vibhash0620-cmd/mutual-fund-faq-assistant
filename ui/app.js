@@ -261,23 +261,29 @@
     renderExamples(meta.example_questions || []);
   }
 
-  async function fetchMeta(url) {
-    const response = await fetch(url);
-    if (!response.ok) {
-      throw new Error(`meta failed (${response.status})`);
+  async function fetchMeta(url, timeoutMs = 4000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const response = await fetch(url, { signal: controller.signal });
+      if (!response.ok) {
+        throw new Error(`meta failed (${response.status})`);
+      }
+      return response.json();
+    } finally {
+      clearTimeout(timer);
     }
-    return response.json();
   }
 
   async function loadMeta() {
-    // Prefer the API; on Vercel fall back to static meta.json if Render is
-    // cold, missing /meta, or still running an older incompatible service.
-    const candidates = [];
-    if (API_BASE) {
-      candidates.push(`${API_BASE}/meta`);
-    }
-    candidates.push("/meta");
-    candidates.push("/meta.json");
+    // On Vercel, prefer static meta.json so a cold/misconfigured Render API
+    // cannot block disclaimer + example chips. Local uvicorn still prefers /meta.
+    const candidates =
+      API_BASE === "/api"
+        ? ["/meta.json", `${API_BASE}/meta`, "/meta"]
+        : [API_BASE ? `${API_BASE}/meta` : null, "/meta", "/meta.json"].filter(
+            Boolean
+          );
 
     let lastError = null;
     for (const url of candidates) {
