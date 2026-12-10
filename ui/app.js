@@ -284,13 +284,20 @@
 
       const payload = await response.json();
       if (!payload || !Array.isArray(payload.sentences) || !payload.citation_url) {
-        throw new Error("Unexpected chat response");
+        throw new Error("Unexpected chat response shape");
       }
       clearStatus();
       appendAssistant(payload);
-    } catch (_err) {
+    } catch (err) {
       clearStatus();
-      setError("Unable to reach the FAQ service. Check your connection and try again.");
+      const detail = err && err.message ? String(err.message) : "";
+      if (detail.includes("Unexpected chat response")) {
+        setError(
+          "The FAQ service returned an unexpected response. The backend may still be deploying — try again shortly."
+        );
+      } else {
+        setError("Unable to reach the FAQ service. Check your connection and try again.");
+      }
     } finally {
       setBusy(false);
       inputEl.focus();

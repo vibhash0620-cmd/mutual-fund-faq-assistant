@@ -1,0 +1,77 @@
+{
+  "disclaimer": "Facts-only. No investment advice.",
+  "catalog_date": "2026-12-04",
+  "educational_url": "https://www.amfiindia.com/investor",
+  "schemes": [
+    {
+      "scheme_id": "hdfc-mid-cap-direct-growth",
+      "display_name": "HDFC Mid Cap Fund – Direct Growth",
+      "factsheet_url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-mid-cap-fund/direct",
+      "aliases": [
+        "HDFC Mid Cap Fund – Direct Growth",
+        "HDFC Mid Cap Fund Direct Growth",
+        "hdfc midcap",
+        "hdfc mid cap",
+        "hdfc mid-cap",
+        "mid cap fund",
+        "hdfc mid cap fund"
+      ]
+    },
+    {
+      "scheme_id": "hdfc-small-cap-direct-growth",
+      "display_name": "HDFC Small Cap Fund – Direct Growth",
+      "factsheet_url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-small-cap-fund/direct",
+      "aliases": [
+        "HDFC Small Cap Fund – Direct Growth",
+        "HDFC Small Cap Fund Direct Growth",
+        "hdfc smallcap",
+        "hdfc small cap",
+        "hdfc small-cap",
+        "small cap fund",
+        "hdfc small cap fund"
+      ]
+    },
+    {
+      "scheme_id": "hdfc-large-cap-direct-growth",
+      "display_name": "HDFC Large Cap Fund – Direct Growth",
+      "factsheet_url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-large-cap-fund/direct",
+      "aliases": [
+        "HDFC Large Cap Fund – Direct Growth",
+        "HDFC Large Cap Fund Direct Growth",
+        "hdfc largecap",
+        "hdfc large cap",
+        "hdfc large-cap",
+        "large cap fund",
+        "hdfc large cap fund"
+      ]
+    },
+    {
+      "scheme_id": "hdfc-silver-etf-fof-direct-growth",
+      "display_name": "HDFC Silver ETF FoF – Direct Growth",
+      "factsheet_url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-silver-etf-fund-fund/direct",
+      "aliases": [
+        "HDFC Silver ETF FoF – Direct Growth",
+        "HDFC Silver ETF FoF Direct Growth",
+        "hdfc silver etf fof",
+        "hdfc silver etf fund of fund",
+        "hdfc silver",
+        "silver etf fof",
+        "hdfc silver etf"
+      ]
+    },
+    {
+      "scheme_id": "hdfc-multi-cap-direct-growth",
+      "display_name": "HDFC Multi Cap Fund – Direct Growth",
+      "factsheet_url": "https://www.hdfcfund.com/explore/mutual-funds/hdfc-multi-cap-fund/direct",
+      "aliases": [
+        "HDFC Multi Cap Fund – Direct Growth",
+        "HDFC Multi Cap Fund Direct Growth",
+        "hdfc multicap",
+        "hdfc multi cap",
+        "hdfc multi-cap",
+        "multi cap fund",
+        "hdfc multi cap fund"
+      ]
+    }
+  ]
+}

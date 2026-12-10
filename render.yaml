@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: mutual-fund-faq-api
+    name: mutual-fund-faq-assistant
     runtime: python
     plan: free
     branch: main
@@ -23,4 +23,4 @@ services:
       - key: LLM_TIE_BREAK
         value: "0"
       - key: CORS_ORIGINS
-        value: https://mutual-fund-faq-assistant-ui.vercel.app
+        value: https://mutual-fund-faq-assistant-ui.vercel.app,http://127.0.0.1:8000,http://localhost:8000

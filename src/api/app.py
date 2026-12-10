@@ -88,6 +88,27 @@ def chat(request: ChatRequest) -> ChatResponse:
     return handle_chat(request.message)
 
 
+@app.get("/api/health")
+def api_health() -> dict[str, str]:
+    """Alias for hosts that prefix routes with /api."""
+
+    return health()
+
+
+@app.get("/api/meta")
+def api_meta() -> dict:
+    """Alias for hosts that prefix routes with /api."""
+
+    return meta()
+
+
+@app.post("/api/chat", response_model=ChatResponse)
+def api_chat(request: ChatRequest) -> ChatResponse:
+    """Alias for hosts that prefix routes with /api."""
+
+    return handle_chat(request.message)
+
+
 # Local uvicorn serves the SPA; Render sets SERVE_UI=0 for an API-only process.
 if _env_flag("SERVE_UI", default=True):
 

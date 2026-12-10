@@ -10,8 +10,8 @@
   ],
   "rewrites": [
     {
-      "source": "/api/:path*",
-      "destination": "https://mutual-fund-faq-assistant.onrender.com/:path*"
+      "source": "/api/(health|meta)",
+      "destination": "https://mutual-fund-faq-assistant.onrender.com/$1"
     }
   ]
 }

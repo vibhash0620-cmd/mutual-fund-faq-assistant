@@ -301,7 +301,7 @@ body {
 .main {
   width: min(var(--content-max), calc(100% - 2 * var(--gutter-lg)));
   margin: 0 auto;
-  padding: var(--gutter-xl) 0 calc(var(--gutter-lg) + 8px);
+  padding: var(--gutter-xl) 0 calc(120px + env(safe-area-inset-bottom, 0px));
   flex: 1;
   display: flex;
   flex-direction: column;
