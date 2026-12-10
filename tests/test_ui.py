@@ -35,7 +35,8 @@ def test_static_assets_available() -> None:
     assert b"--accent" in css.content
     assert b"--kind-factual" in css.content
     assert b"--light-primary" in css.content
-    assert b"Crimson Pro" in css.content
+    assert b"Fraunces" in css.content
+    assert b"Plus Jakarta Sans" in css.content
 
     config_js = client.get("/config.js")
     assert config_js.status_code == 200

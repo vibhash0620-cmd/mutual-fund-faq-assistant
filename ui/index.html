@@ -4,10 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Mutual Fund FAQ Assistant</title>
+    <meta
+      name="description"
+      content="Facts-only HDFC scheme FAQ for expense ratio, exit load, SIP, riskometer, benchmark, and statement how-tos."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Crimson+Pro:wght@500;600;700&family=Source+Code+Pro:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link
@@ -17,28 +21,36 @@
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
+    <div class="atmosphere" aria-hidden="true">
+      <div class="atmosphere-wash"></div>
+      <div class="atmosphere-orb atmosphere-orb-a"></div>
+      <div class="atmosphere-orb atmosphere-orb-b"></div>
+      <div class="atmosphere-orb atmosphere-orb-c"></div>
+      <div class="atmosphere-grid"></div>
+    </div>
+
     <div class="app">
       <header class="site-header">
-        <div class="header-inner">
-          <div class="header-top">
-            <div class="brand-block">
-              <h1 class="brand">Mutual Fund FAQ Assistant</h1>
-              <p class="tagline">
-                Facts-only HDFC scheme FAQ for expense ratio, exit load, SIP,
-                riskometer, benchmark, and statement how-tos.
-              </p>
-            </div>
-            <div
-              id="disclaimer"
-              class="disclaimer-pill"
-              role="note"
-              aria-label="Primary disclaimer"
-            >
-              <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
-              <span class="disclaimer-text">Facts-only. No investment advice.</span>
-            </div>
+        <div class="header-bar">
+          <div class="brand-mark" aria-hidden="true">
+            <span class="material-symbols-outlined">account_balance</span>
           </div>
-          <p class="corpus-label">HDFC Mutual Fund corpus · Groww as ingest context</p>
+          <div class="brand-block">
+            <h1 class="brand">Mutual Fund FAQ Assistant</h1>
+            <p class="tagline">
+              Facts-only HDFC scheme FAQ for expense ratio, exit load, SIP,
+              riskometer, benchmark, and statement how-tos.
+            </p>
+          </div>
+          <div
+            id="disclaimer"
+            class="disclaimer-pill"
+            role="note"
+            aria-label="Primary disclaimer"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+            <span class="disclaimer-text">Facts-only. No investment advice.</span>
+          </div>
         </div>
       </header>
 
@@ -49,17 +61,41 @@
           aria-label="Welcome and example questions"
         >
           <div class="welcome-copy">
+            <p class="welcome-kicker">Five HDFC Direct Growth schemes</p>
             <h2 id="welcome" class="welcome-title">
-              Ask an objective question about five HDFC Direct Growth schemes
+              Ask an objective scheme question
             </h2>
             <p class="welcome-body">
-              Every reply is drawn from a curated scheme corpus with one official
-              source link and a source update date. Refreshing this page clears
-              the conversation.
+              Every reply comes from a curated corpus with one official source
+              link and a source update date — never advice, rankings, or
+              invented returns.
             </p>
+            <div class="header-meta">
+              <p class="corpus-label">HDFC Mutual Fund corpus · Groww as ingest context</p>
+              <p class="session-hint">
+                <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+                Refresh clears this conversation
+              </p>
+            </div>
           </div>
+
+          <div class="topic-wrap" aria-label="Popular topics">
+            <span class="section-label">Browse by topic</span>
+            <div id="topics" class="topics" role="group" aria-label="Topic starters"></div>
+          </div>
+
+          <div class="scheme-wrap">
+            <span class="section-label">Covered schemes</span>
+            <div
+              id="scheme-rail"
+              class="scheme-rail"
+              role="list"
+              aria-label="Schemes in this corpus"
+            ></div>
+          </div>
+
           <div class="examples-wrap">
-            <span class="examples-label">Try an example question</span>
+            <span class="section-label">Try an example question</span>
             <div id="examples" class="examples" role="group" aria-label="Example questions"></div>
           </div>
         </section>
@@ -77,13 +113,14 @@
         <form id="composer" class="composer" autocomplete="off" novalidate>
           <label class="sr-only" for="message">Ask a factual question</label>
           <div id="composer-shell" class="composer-shell">
+            <span class="composer-lead material-symbols-outlined" aria-hidden="true">chat</span>
             <input
               id="message"
               name="message"
               type="text"
               maxlength="500"
-              placeholder="Ask a factual question"
-              aria-describedby="char-count"
+              placeholder="Ask a factual question about a covered scheme"
+              aria-describedby="char-count composer-hint"
               required
             />
             <span id="char-count" class="char-count">0 / 500</span>
@@ -92,6 +129,9 @@
               <span id="send-label" class="send-label">Ask</span>
             </button>
           </div>
+          <p id="composer-hint" class="composer-hint">
+            Objective facts only — expense ratio, exit load, SIP, riskometer, benchmark, statements.
+          </p>
           <p id="error" class="composer-error" hidden role="alert"></p>
         </form>
       </footer>

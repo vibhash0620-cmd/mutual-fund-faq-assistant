@@ -10,9 +10,54 @@
     pii: "kind-pii",
     decline: "kind-decline",
   };
+  const KIND_LABEL = {
+    factual: "Factual answer",
+    process: "How-to answer",
+    refusal: "Outside advice scope",
+    performance: "Official source redirect",
+    clarify: "Needs a scheme",
+    pii: "Personal data refused",
+    decline: "Out of scope",
+  };
+  const TOPIC_STARTERS = [
+    {
+      label: "Expense ratio",
+      icon: "percent",
+      tone: "teal",
+      prompt: "What is the expense ratio of ",
+    },
+    {
+      label: "Exit load",
+      icon: "logout",
+      tone: "amber",
+      prompt: "What is the exit load of ",
+    },
+    {
+      label: "Minimum SIP",
+      icon: "payments",
+      tone: "green",
+      prompt: "What is the minimum SIP amount for ",
+    },
+    {
+      label: "Riskometer",
+      icon: "speed",
+      tone: "coral",
+      prompt: "What is the riskometer level of ",
+    },
+    {
+      label: "Benchmark",
+      icon: "candlestick_chart",
+      tone: "sky",
+      prompt: "What is the benchmark of ",
+    },
+  ];
+  const EXAMPLE_TONES = ["teal", "amber", "green"];
+  const EXAMPLE_ICONS = ["insights", "trending_down", "savings"];
 
   const disclaimerEl = document.getElementById("disclaimer");
   const welcomeStripEl = document.getElementById("welcome-strip");
+  const topicsEl = document.getElementById("topics");
+  const schemeRailEl = document.getElementById("scheme-rail");
   const examplesEl = document.getElementById("examples");
   const transcriptEl = document.getElementById("transcript");
   const errorEl = document.getElementById("error");
@@ -27,6 +72,7 @@
   let schemes = [];
   let lastUserMessage = "";
   let statusRowEl = null;
+  let activeTopicPrompt = "";
 
   function updateCharCount() {
     charCountEl.textContent = `${inputEl.value.length} / ${MAX_LEN}`;
@@ -61,6 +107,9 @@
     examplesEl.querySelectorAll("button").forEach((btn) => {
       btn.disabled = busy;
     });
+    topicsEl.querySelectorAll("button").forEach((btn) => {
+      btn.disabled = busy;
+    });
     transcriptEl.querySelectorAll(".scheme-chip").forEach((btn) => {
       btn.disabled = busy;
     });
@@ -81,7 +130,7 @@
     row.setAttribute("aria-live", "polite");
     row.innerHTML = `
       <div class="status-chip">
-        <span class="material-symbols-outlined" aria-hidden="true">hourglass_top</span>
+        <span class="spin" aria-hidden="true"></span>
         <span>Checking curated scheme sources…</span>
       </div>
     `;
@@ -128,6 +177,11 @@
       button.className = "scheme-chip";
       button.textContent = name;
       button.addEventListener("click", () => {
+        if (activeTopicPrompt) {
+          sendMessage(`${activeTopicPrompt}${name}?`);
+          activeTopicPrompt = "";
+          return;
+        }
         const prior = lastUserMessage || "Tell me the facts";
         sendMessage(`${name}: ${prior}`);
       });
@@ -153,23 +207,40 @@
     const stack = document.createElement("div");
     stack.className = "stack";
 
+    const kindLabel = document.createElement("p");
+    kindLabel.className = "kind-label";
+    kindLabel.textContent = KIND_LABEL[kind] || KIND_LABEL.factual;
+
     const body = document.createElement("p");
     body.className = "body";
     const sentences = Array.isArray(payload.sentences) ? payload.sentences : [];
     body.textContent = sentences.join(" ");
 
+    const citationRow = document.createElement("div");
+    citationRow.className = "citation-row";
+    const citationIcon = document.createElement("span");
+    citationIcon.className = "material-symbols-outlined";
+    citationIcon.setAttribute("aria-hidden", "true");
+    citationIcon.textContent = "link";
     const citation = document.createElement("a");
     citation.className = "citation";
     citation.href = payload.citation_url || "#";
     citation.target = "_blank";
     citation.rel = "noopener noreferrer";
     citation.textContent = citationLabel(payload.citation_url || "");
+    citationRow.append(citationIcon, citation);
 
     const footer = document.createElement("p");
     footer.className = "footer";
-    footer.textContent = payload.footer || "";
+    const footerIcon = document.createElement("span");
+    footerIcon.className = "material-symbols-outlined";
+    footerIcon.setAttribute("aria-hidden", "true");
+    footerIcon.textContent = "schedule";
+    const footerText = document.createElement("span");
+    footerText.textContent = payload.footer || "";
+    footer.append(footerIcon, footerText);
 
-    stack.append(body, citation, footer);
+    stack.append(kindLabel, body, citationRow, footer);
     bubble.append(bar, stack);
     block.appendChild(bubble);
 
@@ -226,23 +297,98 @@
     }
   }
 
-  function renderExamples(questions) {
-    examplesEl.replaceChildren();
-    (questions || []).slice(0, 3).forEach((question) => {
+  function renderTopics() {
+    topicsEl.replaceChildren();
+    TOPIC_STARTERS.forEach((topic) => {
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "example-btn";
-      button.setAttribute("data-example-question", question);
-
-      const label = document.createElement("span");
-      label.textContent = question;
+      button.className = `topic-chip tone-${topic.tone}`;
+      button.setAttribute("data-topic", topic.label);
 
       const icon = document.createElement("span");
       icon.className = "material-symbols-outlined";
       icon.setAttribute("aria-hidden", "true");
-      icon.textContent = "arrow_forward";
+      icon.textContent = topic.icon;
 
-      button.append(label, icon);
+      const label = document.createElement("span");
+      label.textContent = topic.label;
+
+      button.append(icon, label);
+      button.addEventListener("click", () => {
+        if (!schemes.length) {
+          inputEl.value = topic.prompt.trim();
+          updateCharCount();
+          inputEl.focus();
+          return;
+        }
+        activeTopicPrompt = topic.prompt;
+        hideWelcome();
+        const promptRow = document.createElement("div");
+        promptRow.className = "row clarify-block";
+        const bubble = document.createElement("article");
+        bubble.className = "bubble assistant kind-clarify";
+        bubble.innerHTML = `
+          <div class="kind-bar" aria-hidden="true"></div>
+          <div class="stack">
+            <p class="kind-label">Pick a scheme</p>
+            <p class="body">Which scheme should I look up for ${topic.label.toLowerCase()}?</p>
+          </div>
+        `;
+        promptRow.appendChild(bubble);
+        appendSchemeChips(promptRow);
+        transcriptEl.appendChild(promptRow);
+        promptRow.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      });
+      topicsEl.appendChild(button);
+    });
+  }
+
+  function renderSchemeRail(list) {
+    schemeRailEl.replaceChildren();
+    const tones = ["teal", "amber", "green", "coral", "sky"];
+    (list || []).forEach((scheme, index) => {
+      const name = scheme.display_name || scheme;
+      const pill = document.createElement("span");
+      pill.className = `scheme-pill tone-${tones[index % tones.length]}`;
+      pill.setAttribute("role", "listitem");
+      pill.textContent = name;
+      schemeRailEl.appendChild(pill);
+    });
+  }
+
+  function renderExamples(questions) {
+    examplesEl.replaceChildren();
+    (questions || []).slice(0, 3).forEach((question, index) => {
+      const tone = EXAMPLE_TONES[index % EXAMPLE_TONES.length];
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = `example-btn tone-${tone}`;
+      button.setAttribute("data-example-question", question);
+
+      const badge = document.createElement("span");
+      badge.className = "example-badge";
+      badge.setAttribute("aria-hidden", "true");
+      const badgeIcon = document.createElement("span");
+      badgeIcon.className = "material-symbols-outlined";
+      badgeIcon.textContent = EXAMPLE_ICONS[index % EXAMPLE_ICONS.length];
+      badge.appendChild(badgeIcon);
+
+      const copy = document.createElement("span");
+      copy.className = "example-copy";
+      const eyebrow = document.createElement("span");
+      eyebrow.className = "example-eyebrow";
+      eyebrow.textContent = `Example ${index + 1}`;
+      const label = document.createElement("span");
+      label.className = "example-label";
+      label.textContent = question;
+      copy.append(eyebrow, label);
+
+      const arrow = document.createElement("span");
+      arrow.className = "material-symbols-outlined example-arrow";
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "arrow_forward";
+
+      button.append(badge, copy, arrow);
       button.addEventListener("click", () => {
         sendMessage(question);
       });
@@ -258,6 +404,7 @@
       }
     }
     schemes = Array.isArray(meta.schemes) ? meta.schemes : [];
+    renderSchemeRail(schemes);
     renderExamples(meta.example_questions || []);
   }
 
@@ -297,6 +444,7 @@
     }
     setError("Could not load page details. Refresh and try again.");
     renderExamples([]);
+    renderSchemeRail([]);
     if (lastError) {
       console.warn("meta bootstrap failed", lastError);
     }
@@ -317,5 +465,6 @@
   });
 
   updateCharCount();
+  renderTopics();
   loadMeta();
 })();

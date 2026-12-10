@@ -3,7 +3,7 @@
 Plan to split the Mutual Fund FAQ Assistant into a static UI on **Vercel** and a FastAPI API on **Render**, using free tiers where possible.
 
 **Repo today:** [vibhash0620-cmd/mutual-fund-faq-assistant](https://github.com/vibhash0620-cmd/mutual-fund-faq-assistant)  
-**Local stack today:** one FastAPI process serves `GET /`, `/static/*`, `GET /health`, `GET /meta`, `POST /chat`.
+**Local stack today:** one FastAPI process serves `GET /`, `/static/`*, `GET /health`, `GET /meta`, `POST /chat`.
 
 ---
 
@@ -113,7 +113,7 @@ Locally leave `apiBase` empty so relative URLs still hit FastAPI.
 
 Today HTML loads `/static/styles.css` and `/static/app.js` because FastAPI mounts `ui/` at `/static`.
 
-On Vercel with **Root Directory = `ui`**, change to:
+On Vercel with **Root Directory =** `ui`, change to:
 
 - `/styles.css`
 - `/app.js`
@@ -134,12 +134,11 @@ Prefer flat `ui/` paths for the simplest Vercel project.
 
 1. Commit updated `facts.jsonl` via the existing GitHub Actions ingest workflow.
 2. On Render **start** (or first request path), if Chroma is missing/empty, run ingest/index:
-
    ```bash
-   python -m src.ingest --schemes all
+    python -m src.ingest --schemes all
    ```
 
-   or a lighter “index-only” command if you add one later.
+    or a lighter “index-only” command if you add one later.
 3. Accept that Free spin-down wipes local Chroma; either rebuild on wake (slow) or upgrade to paid + persistent disk later.
 4. Cache Hugging Face / MiniLM download where possible so cold starts are less painful (build-time download in Build Command is ideal).
 
@@ -164,40 +163,34 @@ CORS_ORIGINS=http://127.0.0.1:8000,http://localhost:8000
 2. **Dashboard → New → Web Service**.
 3. Connect repo `mutual-fund-faq-assistant` and select branch `main`.
 4. Configure the service:
-
    | Setting | Value |
-   |---------|--------|
-   | Name | e.g. `mutual-fund-faq-api` |
-   | Language | Python 3 |
-   | Branch | `main` |
-   | Root Directory | *(blank — repo root)* |
-   | Build Command | `pip install -r requirements.txt` |
-   | Start Command | `uvicorn src.api.app:app --host 0.0.0.0 --port $PORT` |
-   | Instance type | **Free** |
-
+    |---------|--------|
+    | Name | e.g. `mutual-fund-faq-api` |
+    | Language | Python 3 |
+    | Branch | `main` |
+    | Root Directory | *(blank — repo root)* |
+    | Build Command | `pip install -r requirements.txt` |
+    | Start Command | `uvicorn src.api.app:app --host 0.0.0.0 --port $PORT` |
+    | Instance type | **Free** |
 5. **Environment** (Render → Environment):
-
    | Name | Value |
-   |------|--------|
-   | `LLM_API_KEY` | Groq key |
-   | `LLM_BASE_URL` | `https://api.groq.com/openai/v1` |
-   | `LLM_MODEL` | `openai/gpt-oss-120b` (or your model) |
-   | `LLM_TIE_BREAK` | `0` |
-   | `CORS_ORIGINS` | `https://<your-vercel-app>.vercel.app` (add preview URLs if needed) |
-
+    |------|--------|
+    | `LLM_API_KEY` | Groq key |
+    | `LLM_BASE_URL` | `https://api.groq.com/openai/v1` |
+    | `LLM_MODEL` | `openai/gpt-oss-120b` (or your model) |
+    | `LLM_TIE_BREAK` | `0` |
+    | `CORS_ORIGINS` | `https://<your-vercel-app>.vercel.app` (add preview URLs if needed) |
 6. Enable **Auto-Deploy** from `main` so GitHub Actions fact commits trigger a new API deploy.
 7. Optional health check path: `/health`.
 8. Deploy and copy the public URL: `https://<service-name>.onrender.com`.
 9. Smoke test (first call after idle may wait ~1 minute for spin-up):
-
    ```bash
-   curl https://<api>.onrender.com/health
-   curl https://<api>.onrender.com/meta
-   curl -X POST https://<api>.onrender.com/chat \
-     -H "Content-Type: application/json" \
-     -d "{\"message\":\"What is the expense ratio of HDFC Large Cap Fund Direct Growth?\"}"
+    curl https://<api>.onrender.com/health
+    curl https://<api>.onrender.com/meta
+    curl -X POST https://<api>.onrender.com/chat \
+      -H "Content-Type: application/json" \
+      -d "{\"message\":\"What is the expense ratio of HDFC Large Cap Fund Direct Growth?\"}"
    ```
-
 10. Watch logs for OOM, MiniLM download, and ingest-on-start duration.
 
 ### Optional `render.yaml` (Infrastructure as Code)
@@ -257,26 +250,23 @@ as an environment variable on the service.
    - **Build Command:** leave empty (static files)
    - **Output Directory:** `.` (or leave default for static)
 4. Add `ui/vercel.json` if you need clean static headers (optional):
-
    ```json
-   {
-     "cleanUrls": true,
-     "headers": [
-       {
-         "source": "/(.*)",
-         "headers": [
-           { "key": "X-Content-Type-Options", "value": "nosniff" }
-         ]
-       }
-     ]
-   }
+    {
+      "cleanUrls": true,
+      "headers": [
+        {
+          "source": "/(.*)",
+          "headers": [
+            { "key": "X-Content-Type-Options", "value": "nosniff" }
+          ]
+        }
+      ]
+    }
    ```
-
 5. Set browser API URL (pick one):
    - **A.** Commit `ui/config.js` with `apiBase` pointing at Render (simple), or
    - **B.** Vercel env + build script that writes `config.js` before publish, or
    - **C.** Vercel rewrite proxy so the browser stays same-origin (avoids CORS):
-
      ```json
      {
        "rewrites": [
@@ -286,7 +276,6 @@ as an environment variable on the service.
      ```
 
      Then frontend uses `apiBase = "/api"`. Prefer **C** to avoid CORS; prefer **A/B + CORS** for a clean public API URL.
-
 6. Deploy production. Put the `*.vercel.app` URL in Render `CORS_ORIGINS` (unless using rewrite proxy **C**).
 7. Verify in the browser:
    - Disclaimer visible
